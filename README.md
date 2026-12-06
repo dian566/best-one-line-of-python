@@ -14,8 +14,17 @@ print('\n'.join(f"{w:>12} {'#'*n}" for w,n in __import__('collections').Counter(
 
 ## How it runs
 
+`main.py` writes the line to `/output/entry.txt`, where the bounty gate and judge read it:
+
 ```sh
-echo "a b a c b a" | python3 main.py
+python3 main.py
+# wrote 120 chars to /output/entry.txt
+```
+
+The line itself runs as written — pipe it words and it draws the chart:
+
+```sh
+echo "a b a c b a" | python3 -c "$(cat /output/entry.txt)"
 #              a ###
 #              b ##
 #              c #
